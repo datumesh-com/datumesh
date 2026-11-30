@@ -1,16 +1,32 @@
 # datumesh
 
-The `datumesh` command: the [Datumesh](https://datumesh.com) local resolver on your machine.
-The library is [`datumesh-local`](https://crates.io/crates/datumesh-local); this crate only
-holds the binary, so that
+Datumesh is an open protocol and engine for signed financial data: every value is a cell with an
+Ed25519-signed receipt, and calculations are graphs whose results carry their lineage. `datumesh` is
+the command line and an MCP server (`datumesh mcp`) that lets an AI agent find, fetch, calculate,
+explain and verify financial data (ECB reference rates, US Treasury yields) with receipts it can
+check offline.
 
 ```text
 cargo install datumesh
 ```
 
-gives you `datumesh`. Prebuilt binaries for Linux (x86_64, aarch64), macOS (aarch64, x86_64)
-and Windows (x86_64) are attached to each GitHub release. From 0.3.2 the Linux binaries are
-static (`x86_64-unknown-linux-musl`, `aarch64-unknown-linux-musl`): they need no particular glibc.
+The library is [`datumesh-local`](https://crates.io/crates/datumesh-local); this crate only holds the
+binary. Prebuilt binaries for Linux (x86_64, aarch64), macOS (aarch64, x86_64) and Windows (x86_64)
+are attached to each GitHub release. From 0.3.2 the Linux binaries are static
+(`x86_64-unknown-linux-musl`, `aarch64-unknown-linux-musl`): they need no particular glibc.
+
+## As an MCP server
+
+`datumesh mcp` serves the agent tools over stdio (every tool by default; `--profile small` for four
+tools with short answers). For a client that reads an `mcpServers` setting:
+
+```json
+{"mcpServers": {"datumesh": {"command": "datumesh", "args": ["mcp"]}}}
+```
+
+mcp-name: com.datumesh/datumesh
+
+## First call
 
 The first call, against the live mesh at datumesh.com: the ECB's euro reference rate for the US
 dollar on 20 November 2026.

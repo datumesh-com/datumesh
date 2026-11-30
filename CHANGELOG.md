@@ -1,5 +1,11 @@
 # Changelog
 
+## 0.5.6 (2026-11-30)
+
+Package page only; the binary is the same as 0.5.5's (datumesh-local 0.5.5):
+- the description, keywords and categories say what the command is for (financial data, MCP, provenance, calculation), and the documentation link goes to datumesh.com/docs;
+- the README opens with what Datumesh is, shows `datumesh mcp` as an MCP server, and carries the line `mcp-name: com.datumesh/datumesh`, by which the official MCP Registry verifies the package.
+
 ## 0.5.5 (2026-11-28)
 
 The `datumesh` binary of datumesh-local 0.5.5, the agent tools:

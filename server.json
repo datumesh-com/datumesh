@@ -1,0 +1,20 @@
+{
+  "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
+  "name": "com.datumesh/datumesh",
+  "title": "Datumesh",
+  "description": "Signed financial data with receipts: find, fetch, calculate, explain and verify offline.",
+  "version": "0.5.6",
+  "websiteUrl": "https://datumesh.com/docs/agents",
+  "repository": {"url": "https://github.com/datumesh-com/datumesh", "source": "github"},
+  "packages": [
+    {
+      "registryType": "cargo",
+      "registryBaseUrl": "https://crates.io",
+      "identifier": "datumesh",
+      "version": "0.5.6",
+      "runtimeHint": "datumesh",
+      "transport": {"type": "stdio"},
+      "packageArguments": [{"type": "positional", "value": "mcp"}]
+    }
+  ]
+}
