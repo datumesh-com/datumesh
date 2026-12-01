@@ -126,3 +126,16 @@ fn http_refuses_a_non_loopback_listen_address() {
     assert!(err.to_lowercase().contains("loopback"), "{err}");
     let _ = std::fs::remove_dir_all(&h);
 }
+
+/// 0.5.7: the MCP serverInfo (legacy `initialize` and the modern `_meta`) carries the command's
+/// own version (this crate's), not the version of the datumesh-local it is built on.
+#[test]
+fn server_info_is_the_command_version() {
+    let want = format!(r#"{{"name":"datumesh","version":"{}"}}"#, env!("CARGO_PKG_VERSION"));
+    let init = r#"{"jsonrpc":"2.0","id":1,"method":"initialize","params":{"protocolVersion":"2025-06-18","capabilities":{},"clientInfo":{"name":"legacy-client","version":"1.0"}}}"#;
+    let got = session("server-info-legacy", &[init], 1);
+    assert!(got[0].contains(&format!(r#""serverInfo":{want}"#)), "{}", got[0]);
+    let discover = format!(r#"{{"jsonrpc":"2.0","id":1,"method":"server/discover","params":{{{META}}}}}"#);
+    let got = session("server-info-modern", &[&discover], 1);
+    assert!(got[0].contains(&format!(r#""io.modelcontextprotocol/serverInfo":{want}"#)), "{}", got[0]);
+}

@@ -54,3 +54,16 @@ fn first_run_offline_key_and_an_unfetched_cell() {
     assert!(err.contains("127.0.0.1 only"), "{err}");
     let _ = std::fs::remove_dir_all(&h);
 }
+
+/// 0.5.7: `--version` and `version` print the command's own version (this crate's), not the
+/// version of the datumesh-local it is built on.
+#[test]
+fn version_is_the_command_version() {
+    let h = home("own-version");
+    for flag in ["--version", "version"] {
+        let (code, out, err) = datumesh(&h, &[flag]);
+        assert_eq!(code, 0, "{flag}: {err}");
+        assert_eq!(out, format!("datumesh {}\n", env!("CARGO_PKG_VERSION")), "{flag}");
+    }
+    let _ = std::fs::remove_dir_all(&h);
+}
