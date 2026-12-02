@@ -421,7 +421,7 @@ dependencies = [
 
 [[package]]
 name = "datumesh"
-version = "0.5.6"
+version = "0.5.7"
 dependencies = [
  "datumesh-local",
 ]
@@ -491,9 +491,9 @@ dependencies = [
 
 [[package]]
 name = "datumesh-local"
-version = "0.5.5"
+version = "0.5.6"
 source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "2a46de0393a45c86ff26a9d05293e5ff2695f2f8c81ed26dd0cbcd70b5d04625"
+checksum = "343ef28e14e44545ef2d1434d24aef33746df67209a5fb49dd12d883ef13ea18"
 dependencies = [
  "axum",
  "datumesh-core",

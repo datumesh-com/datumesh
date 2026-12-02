@@ -3,6 +3,8 @@
 
 #![forbid(unsafe_code)]
 
+use datumesh_local::cli::{main_with, CommandInfo};
+
 fn main() {
-    std::process::exit(datumesh_local::cli::main());
+    std::process::exit(main_with(CommandInfo { name: "datumesh", version: env!("CARGO_PKG_VERSION") }));
 }

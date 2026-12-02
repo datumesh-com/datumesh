@@ -1,5 +1,11 @@
 # Changelog
 
+## 0.5.7 (2026-12-02)
+
+Built on datumesh-local 0.5.6:
+- `datumesh --version` and the MCP server's serverInfo now report the command's own version (datumesh 0.5.7); they used to report datumesh-local's;
+- server.json lists the small profile as the default: `datumesh mcp --profile small` (four tools with short answers); omit the flag for every tool.
+
 ## 0.5.6 (2026-11-30)
 
 Package page only; the binary is the same as 0.5.5's (datumesh-local 0.5.5):
