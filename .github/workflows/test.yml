@@ -55,3 +55,11 @@ jobs:
           file "$b"
           ! ldd "$b" 2>&1 | grep -q '=>'
           "$b" --version
+      # The binary of this exact commit, kept for the pre-tag rehearsal (the user's ruling 3 of 2 Dec 2026:
+      # no tag before a rehearsal on a locally built build; the site examples run with this binary).
+      - uses: actions/upload-artifact@v7
+        with:
+          name: datumesh-${{ github.sha }}-x86_64-unknown-linux-musl
+          path: target/x86_64-unknown-linux-musl/release/datumesh
+          retention-days: 14
+          if-no-files-found: error
