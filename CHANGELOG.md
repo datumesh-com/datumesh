@@ -1,5 +1,11 @@
 # Changelog
 
+## 0.5.8 (2026-12-02)
+
+Built on datumesh-local 0.5.7:
+- a read the mesh refused for rate limiting is no longer shown as an absent cell: the command waits out the 429 for up to 60 s, then fails with `E_RATE_LIMITED` naming the host, so an answer that was refused is never taken for a missing value;
+- `licence accept` says when the licence register could not be read.
+
 ## 0.5.7 (2026-12-02)
 
 Built on datumesh-local 0.5.6:
