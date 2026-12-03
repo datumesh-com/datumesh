@@ -18,7 +18,8 @@ name = "datumesh"
 path = "src/main.rs"
 
 [dependencies]
-datumesh-local = "0.5.7"
+# Trial branch: the files-publishing work of datumesh-local, before its release (not for crates.io).
+datumesh-local = { git = "https://github.com/datumesh-com/datumesh-local", branch = "files-publishing" }
 
 [profile.release]
 codegen-units = 1
