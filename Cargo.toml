@@ -1,6 +1,6 @@
 [package]
 name = "datumesh"
-version = "0.5.8"
+version = "0.5.9"
 description = "Datumesh command line and MCP server: signed financial data cells, formula calculations with lineage, and receipts you can verify offline."
 edition = "2021"
 rust-version = "1.97"
@@ -18,7 +18,7 @@ name = "datumesh"
 path = "src/main.rs"
 
 [dependencies]
-datumesh-local = "0.5.7"
+datumesh-local = "0.5.8"
 
 [profile.release]
 codegen-units = 1

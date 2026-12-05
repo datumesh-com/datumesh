@@ -3,7 +3,7 @@
   "name": "com.datumesh/datumesh",
   "title": "Datumesh",
   "description": "Signed financial data with receipts: find, fetch, calculate over ranges, verify offline.",
-  "version": "0.5.8",
+  "version": "0.5.9",
   "websiteUrl": "https://datumesh.com/docs/agents",
   "repository": {
     "url": "https://github.com/datumesh-com/datumesh",
@@ -14,7 +14,7 @@
       "registryType": "cargo",
       "registryBaseUrl": "https://crates.io",
       "identifier": "datumesh",
-      "version": "0.5.8",
+      "version": "0.5.9",
       "runtimeHint": "datumesh",
       "transport": {
         "type": "stdio"

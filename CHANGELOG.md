@@ -1,5 +1,12 @@
 # Changelog
 
+## 0.5.9 (2026-12-05)
+
+Built on datumesh-local 0.5.8 (spec-0.7.1, listed names):
+- `find` marks a result a mesh lists for another mesh `listed from <mesh>` (the result's `listed` member, and the MCP line);
+- `get`, `describe`, `explain`, `prefetch` and a calc of a listed name whose host is not allowed answer `E_LISTED_ELSEWHERE` with the listing mesh and the name, and say how to allow the host (`datumesh allow add <host>`); `get`, `describe` and `explain` exit 3;
+- unknown members of a describe answer are ignored (datumesh-core 0.3.15).
+
 ## 0.5.8 (2026-12-02)
 
 Built on datumesh-local 0.5.7:
