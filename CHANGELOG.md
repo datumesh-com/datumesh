@@ -1,5 +1,18 @@
 # Changelog
 
+## 0.6.0 (2026-12-12)
+
+Built on datumesh-local 0.6.0 (spec-0.7.3: units, integer, year and month). Its CHANGELOG has the full list, including every
+difference from the trial binary 0.6.0-trial.4. For the command:
+- values can carry a unit (`--unit`, `datumesh units`, `datumesh units --exact`), and integer, year and month arguments;
+- `datumesh help formula` prints the formula reference page; `--help` and `help <cmd>` work on every command;
+- one rule for names: `local/f`, `@local/f` and `local.invalid/f` reach one function; the tool prints `local.invalid/f`.
+  **Changed:** calc's JSON member `name` is now `local.invalid/calc_<h>` (was `local/calc_<h>`); calcs memoised by 0.5.x
+  are still found;
+- a formula with no inputs is defined and answered; an alias that resolves to nothing is `E_FORMULA_ALIAS`;
+- `calc` names the address it read, like `get`;
+- on Windows, `import-table --password-file` does not check the file's mode (Unix modes only).
+
 ## 0.5.9 (2026-12-05)
 
 Built on datumesh-local 0.5.8 (spec-0.7.1, listed names):
