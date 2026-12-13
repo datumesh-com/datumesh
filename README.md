@@ -55,20 +55,30 @@ which gives the same cell as its plain read; the answer's `resolved` says what t
 and the stderr line names the canonical call. `describe <id>` takes a class name, a key encoding,
 an object id, a short id or a cell id; exit status 0 for an answer, 3 for any other.
 
-### The test mesh
+### Reading production
 
-Out of the box, short names such as `ecb/` and `scripture/` and the forwarded requests go to the
-test mesh, mesh-test.datumesh.com, whose names differ from production's:
+Out of the box, short names go to production, datumesh.com: `ecb/` is
+`datumesh.com/relay/ecb.europa.eu/`, and `boe/`, `treasury/`, `scripture/` and `earth/` are set
+too (`local/` is this machine's own namespace, `local.invalid`). For example, with the ECB's euro
+reference rates:
 
 ```text
-datumesh get 'ecb/fx_rate(base: "EUR", quote: "USD", date: 2026-10-30)'
-datumesh prefetch 'ecb/fx_rate(base: *, quote: *, date: *)'
-datumesh --offline get 'ecb/fx_rate(base: "EUR", quote: "GBP", date: 2026-10-29)'
-datumesh define local/closed --formula '…' --signature '…'
-datumesh define local/pair --class pair.json
-datumesh describe 'ecb/fx_pair'
-datumesh get 'ecb/fx_pair(EUR, USD).rate(2026-10-30)'
+datumesh describe 'ecb/fx_reference'
+datumesh get 'ecb/fx_reference(currency: "USD", date: 2026-11-20)'
+datumesh prefetch 'ecb/fx_reference(currency: "USD", date: *)'
+datumesh --offline get 'ecb/fx_reference(currency: "USD", date: 2026-11-19)'
 ```
+
+A formula names another host's function by its full name (short names are not read inside a
+formula), and a local calculation over relayed data needs its licence accepted once:
+
+```text
+datumesh define local/usd_per_gbp --formula 'datumesh.com/relay/ecb.europa.eu/fx_reference(currency: "USD", date: d) / datumesh.com/relay/ecb.europa.eu/fx_reference(currency: "GBP", date: d)' --signature '{"args": {"d": {"type": "date", "valid": false}}, "order": ["d"], "returns": {"type": "number", "unit": "1"}}'
+datumesh licence accept 'https://www.ecb.europa.eu/services/using-our-site/disclaimer/html/index.en.html'
+datumesh get 'local/usd_per_gbp(d: 2026-11-20)'
+```
+
+A receipt signed by this machine's local key verifies only on this machine.
 
 See datumesh-local's README for the commands, the `local.invalid` namespace, the licence gate,
 offline answers (`E_FOREIGN_UNAVAILABLE`), export and import, and the configuration.
