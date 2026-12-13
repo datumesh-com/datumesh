@@ -1,5 +1,16 @@
 # Changelog
 
+## 0.6.1 (2026-12-13)
+
+Built on datumesh-local 0.6.1 and datumesh-store 0.8.1. Its CHANGELOG has the full list. For the command:
+- `import-table --publish` is faster. Measured: about 375 cells a second on a two-key table (100,000 rows; 165 on
+  0.6.0, so 2.3 times), and about 270 on a table with four integer keys (244,000 rows). Each key column costs load time.
+- `import-table --out` accepts `local/` names, and its file can be published later with `datumesh publish`: with no
+  `--asof` and no `--bound`, the publish gives the times.
+- A table is held in memory while it is published, about 8 KB a row (about 2.3 GB at 300,000 rows). A table that will
+  not fit is refused, not killed: `import-table: 450000 rows need about 3.7 GB of memory, 2.4 GB is free; split the table`.
+- The README's examples read production with names it has (the "test mesh" section was stale since 0.6.0).
+
 ## 0.6.0 (2026-12-12)
 
 Built on datumesh-local 0.6.0 (spec-0.7.3: units, integer, year and month). Its CHANGELOG has the full list, including every
