@@ -1,5 +1,17 @@
 # Changelog
 
+## 0.6.2 (2026-12-14)
+
+Built on datumesh-local 0.6.2. Its CHANGELOG has the full list. For the command:
+- `import-table --allow-chunks` (with `--publish` or `--to-folder`) publishes a table 1,000 rows at a time, so a
+  table too big for memory can be loaded. If the load fails part way, the rows already published stay; run the same
+  command again to finish. The memory refusal now ends: `split the table, or load it in chunks with --allow-chunks`.
+- `publish --to-folder` refuses a computed function (a `formula` line, or a function line carrying `formula`) instead
+  of leaving it out without a word. Nothing is written.
+- `prefetch` of a slice from a peer that serves a folder works (it failed with `E_MESH_DOC`).
+- A cold `get` over two different slices of one peer table, through two local functions, works (it gave
+  `E_EVAL_UNAVAILABLE` until a callee had been read once).
+
 ## 0.6.1 (2026-12-13)
 
 Built on datumesh-local 0.6.1 and datumesh-store 0.8.1. Its CHANGELOG has the full list. For the command:
