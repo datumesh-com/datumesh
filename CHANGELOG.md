@@ -1,5 +1,20 @@
 # Changelog
 
+## 0.7.0 (2026-12-19)
+
+Built on datumesh-local 0.7.0 with its `python` feature on. Its CHANGELOG has the full list. For the command:
+- **Python functions.** `define <name> --python <file.py> --signature <json> --input <name>...` stores a function whose
+  body is Python; `get` evaluates it in a sandbox (WebAssembly, fixed clocks and randomness, no files, a memory limit
+  and fuel), one evaluation computing the whole table. `run <name>` runs a function's job now. The sandbox (80 MB) is
+  downloaded once from its GitHub release and checked against its sha256; `--offline` downloads nothing.
+- `import-file <path> --function <name> ...` stores a file's bytes by hash with one signed cell pointing at them.
+- **Folders:** `publish --to-folder` publishes `formula` lines (0.6.2 refused them) and computes their outputs under the
+  folder host's key; a folder's function can be bound again (rebind); a cold read of a folder keeps its pages and
+  discovery documents, so a second read fetches less.
+- **Binary size:** the `python` feature (wasmtime and the component model) makes the binary larger. Measured on x86_64 Linux (glibc), same release profile: 36,410,872 bytes against 0.6.2's 20,716,648 (+15.7 MB, +75.8%); gzipped, 14.4 MB against 9.0 MB. The release's own musl archives give the shipped sizes.
+- **Known limit:** a datumesh-local built without its `python` feature cannot read a published Python function's cell.
+  This command has the feature, so it is not affected.
+
 ## 0.6.2 (2026-12-14)
 
 Built on datumesh-local 0.6.2. Its CHANGELOG has the full list. For the command:
