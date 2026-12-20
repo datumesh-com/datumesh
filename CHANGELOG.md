@@ -1,5 +1,19 @@
 # Changelog
 
+## 0.7.1 (unreleased)
+
+Built on datumesh-local 0.7.1 with its `python` feature on. Its CHANGELOG has the full list. For the command:
+- **The stale read.** A long-lived `serve` or `mcp` now sees what another process published since it last read: each
+  request first checks the store's order number and forgets its in-memory answers when another process wrote. A home
+  where 0.7.0 stored a result over a replaced input is mended on read.
+- **Text tables.** `import-table --value status:string` works (0.7.0 failed with `E_CANON_UNIT`); a column that is not
+  numbers and has no type or unit is taken as text, and said so. The help shows `--licence`, `--summary` and
+  `--own | --relayed-from` as required.
+- **`calc --asof` over a formula that reads a formula** works (0.7.0: "the input receipt ... is not held").
+- **A Python function runs once for a table:** one evaluation answers every row, and memory no longer grows a row.
+- **A Python function's cell is readable by a build without the `python` feature** (the 0.7.0 known limit).
+- **Documentation:** the formula limits, the sandbox and an offline home, a script's interface, and more (local's CHANGELOG).
+
 ## 0.7.0 (2026-12-19)
 
 Built on datumesh-local 0.7.0 with its `python` feature on. Its CHANGELOG has the full list. For the command:
