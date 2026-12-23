@@ -1,6 +1,6 @@
 # Changelog
 
-## 0.7.1 (unreleased)
+## 0.7.1 (2026-12-23)
 
 Built on datumesh-local 0.7.1 with its `python` feature on. Its CHANGELOG has the full list. For the command:
 - **The stale read.** A long-lived `serve` or `mcp` now sees what another process published since it last read: each
