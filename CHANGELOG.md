@@ -1,5 +1,18 @@
 # Changelog
 
+## Unreleased: a kept figure that took another way
+
+Built on the datumesh-local of this repair. **Back up the home (your `--home`, or the data directory) before the first use:** 0.7.1 and earlier
+cannot open it afterwards (`the database has migration 19, which this version does not know`). Stop a running `serve` or `mcp` before.
+
+- **Fixed: an old figure could be given as today's**, in every release from 0.6.0 to 0.7.1. Two ways into it:
+  - A formula that chooses (`if a then b else c`) went over to its other input while both were equal, someone asked, and that input
+    changed later. The figure, and every figure above it, stayed at the old value.
+  - A formula fell back (`otherwise(x, y)`) because `x` could not be worked out yet. Once it could, the figures two or more steps
+    above (in 0.6.0 to 0.7.0: one or more) stayed at the fallback.
+- **What a home already holds is proved once more**, each figure the first time it is asked for. The first question over a large home takes
+  longer, once. Recorded cells and receipts are not changed.
+
 ## 0.7.1 (2026-12-23)
 
 Built on datumesh-local 0.7.1 with its `python` feature on. Its CHANGELOG has the full list. For the command:

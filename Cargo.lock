@@ -694,8 +694,7 @@ dependencies = [
 [[package]]
 name = "datumesh-engine"
 version = "0.8.1"
-source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "2fde0b038d3a94201c12d46eb7e2b0590cf14524c6d2335cb97463a5776426ec"
+source = "git+https://github.com/datumesh-com/datumesh-engine?rev=73e37958888ff92519fad54e63743246abed5923#73e37958888ff92519fad54e63743246abed5923"
 dependencies = [
  "datumesh-core",
  "datumesh-store",
@@ -717,8 +716,7 @@ dependencies = [
 [[package]]
 name = "datumesh-http"
 version = "0.7.1"
-source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "ea42cc9a2a83c2313def37bb3ddce5caf230b3e8729a795dbecc6142f94c8366"
+source = "git+https://github.com/datumesh-com/datumesh-http?rev=ee63ecbfd783a18df942bae3def532a22b878f2e#ee63ecbfd783a18df942bae3def532a22b878f2e"
 dependencies = [
  "arrow-array",
  "arrow-ipc",
@@ -746,8 +744,7 @@ dependencies = [
 [[package]]
 name = "datumesh-local"
 version = "0.7.1"
-source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "cebb8b0bd3ae41c62356f53fa6905961756bbb8839e68807a22786a8a6f73cf0"
+source = "git+https://github.com/datumesh-com/datumesh-local?rev=b7a3139e3f3ba2e83006f6acaed41f9c90fa960a#b7a3139e3f3ba2e83006f6acaed41f9c90fa960a"
 dependencies = [
  "axum",
  "datumesh-core",
@@ -771,8 +768,7 @@ dependencies = [
 [[package]]
 name = "datumesh-pycache"
 version = "0.1.0"
-source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "175dc3146813aa4e33624b4cc7c07902e0983ea04383ad810f8a204ccd85ab13"
+source = "git+https://github.com/datumesh-com/datumesh-local?rev=b7a3139e3f3ba2e83006f6acaed41f9c90fa960a#b7a3139e3f3ba2e83006f6acaed41f9c90fa960a"
 dependencies = [
  "sha2 0.11.1",
  "wasmtime",
@@ -781,8 +777,7 @@ dependencies = [
 [[package]]
 name = "datumesh-store"
 version = "0.8.2"
-source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "8434c8a04400e2f3264fed0fb502a66a9aeb0b67cb33378c499534087565cb73"
+source = "git+https://github.com/datumesh-com/datumesh-store?rev=87ee3cc8f150994c34ff7e3668fbb94da46f0e89#87ee3cc8f150994c34ff7e3668fbb94da46f0e89"
 dependencies = [
  "datumesh-core",
  "postgres",
