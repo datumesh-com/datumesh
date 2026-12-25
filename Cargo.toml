@@ -27,9 +27,9 @@ strip = "symbols"
 
 # The class layer's branches, to try before a release (never in a release): each at the commit its own tests ran with.
 [patch.crates-io]
-datumesh-core = { git = "https://github.com/datumesh-com/datumesh-core", rev = "043c88ba6e2fa4f1fd8635917ff1460dd9a3c942" }
+datumesh-core = { git = "https://github.com/datumesh-com/datumesh-core", rev = "67642a439c5717e0ef989d757e4a4144daf039cf" }
 datumesh-store = { git = "https://github.com/datumesh-com/datumesh-store", rev = "9edcfa5d87c818a76d47a1de5360b90818a717f9" }
-datumesh-engine = { git = "https://github.com/datumesh-com/datumesh-engine", rev = "86da065ff2ecc7ed554bc7bb71f2854de5af295a" }
+datumesh-engine = { git = "https://github.com/datumesh-com/datumesh-engine", rev = "330a3cf8e2dba442a5048f59058f3b33ee6989e4" }
 datumesh-formula = { git = "https://github.com/datumesh-com/datumesh-formula", rev = "2b21dabef181c7ea661849cba75beb02f42c4406" }
-datumesh-http = { git = "https://github.com/datumesh-com/datumesh-http", rev = "2b526a85448d2c43f9ee81c904f1718f42899f8d" }
-datumesh-local = { git = "https://github.com/datumesh-com/datumesh-local", rev = "ad2a651b5511e41ff5dc550158c39a25954862f5" }
+datumesh-http = { git = "https://github.com/datumesh-com/datumesh-http", rev = "d8cb2e0579940b50f0d2a02fa3b78c35ad6068fc" }
+datumesh-local = { git = "https://github.com/datumesh-com/datumesh-local", rev = "db98a801b3959e105452db8e9df2a943885d4d2b" }
