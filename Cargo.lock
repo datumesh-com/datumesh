@@ -693,7 +693,7 @@ dependencies = [
 [[package]]
 name = "datumesh-engine"
 version = "0.8.1"
-source = "git+https://github.com/datumesh-com/datumesh-engine?rev=330a3cf8e2dba442a5048f59058f3b33ee6989e4#330a3cf8e2dba442a5048f59058f3b33ee6989e4"
+source = "git+https://github.com/datumesh-com/datumesh-engine?rev=61e3e9ce801f5d840f89b0357e92b5a747c7db1f#61e3e9ce801f5d840f89b0357e92b5a747c7db1f"
 dependencies = [
  "datumesh-core",
  "datumesh-store",
@@ -714,7 +714,7 @@ dependencies = [
 [[package]]
 name = "datumesh-http"
 version = "0.7.1"
-source = "git+https://github.com/datumesh-com/datumesh-http?rev=d8cb2e0579940b50f0d2a02fa3b78c35ad6068fc#d8cb2e0579940b50f0d2a02fa3b78c35ad6068fc"
+source = "git+https://github.com/datumesh-com/datumesh-http?rev=e4dfaf7f156e9fe3a12b5ab97612a0d497ec8663#e4dfaf7f156e9fe3a12b5ab97612a0d497ec8663"
 dependencies = [
  "arrow-array",
  "arrow-ipc",
@@ -742,7 +742,7 @@ dependencies = [
 [[package]]
 name = "datumesh-local"
 version = "0.7.1"
-source = "git+https://github.com/datumesh-com/datumesh-local?rev=db98a801b3959e105452db8e9df2a943885d4d2b#db98a801b3959e105452db8e9df2a943885d4d2b"
+source = "git+https://github.com/datumesh-com/datumesh-local?rev=41dbabfbdd3b28812d428eb830e831f6c4e73bb1#41dbabfbdd3b28812d428eb830e831f6c4e73bb1"
 dependencies = [
  "axum",
  "datumesh-core",
@@ -766,7 +766,7 @@ dependencies = [
 [[package]]
 name = "datumesh-pycache"
 version = "0.1.0"
-source = "git+https://github.com/datumesh-com/datumesh-local?rev=db98a801b3959e105452db8e9df2a943885d4d2b#db98a801b3959e105452db8e9df2a943885d4d2b"
+source = "git+https://github.com/datumesh-com/datumesh-local?rev=41dbabfbdd3b28812d428eb830e831f6c4e73bb1#41dbabfbdd3b28812d428eb830e831f6c4e73bb1"
 dependencies = [
  "sha2 0.11.1",
  "wasmtime",
@@ -775,7 +775,7 @@ dependencies = [
 [[package]]
 name = "datumesh-store"
 version = "0.8.2"
-source = "git+https://github.com/datumesh-com/datumesh-store?rev=9edcfa5d87c818a76d47a1de5360b90818a717f9#9edcfa5d87c818a76d47a1de5360b90818a717f9"
+source = "git+https://github.com/datumesh-com/datumesh-store?rev=67c679bb8c93ea692a2c4d8e01f0a38348e6e269#67c679bb8c93ea692a2c4d8e01f0a38348e6e269"
 dependencies = [
  "datumesh-core",
  "postgres",
