@@ -1,8 +1,8 @@
 # Changelog
 
-## Unreleased: a kept figure that took another way
+## 0.7.2 (2026-12-26)
 
-Built on the datumesh-local of this repair. **Back up the home (your `--home`, or the data directory) before the first use:** 0.7.1 and earlier
+Built on datumesh-local 0.7.2 (http 0.7.2, store 0.8.3, engine 0.8.2). **Back up the home (your `--home`, or the data directory) before the first use:** 0.7.1 and earlier
 cannot open it afterwards (`the database has migration 19, which this version does not know`). Stop a running `serve` or `mcp` before.
 
 - **Fixed: an old figure could be given as today's**, in every release from 0.6.0 to 0.7.1. Two ways into it:

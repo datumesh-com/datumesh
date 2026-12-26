@@ -675,7 +675,7 @@ dependencies = [
 
 [[package]]
 name = "datumesh"
-version = "0.7.1"
+version = "0.7.2"
 dependencies = [
  "datumesh-local",
 ]
@@ -693,8 +693,9 @@ dependencies = [
 
 [[package]]
 name = "datumesh-engine"
-version = "0.8.1"
-source = "git+https://github.com/datumesh-com/datumesh-engine?rev=ea69eccb12414581c07e20ac12f7737fcfdefa2d#ea69eccb12414581c07e20ac12f7737fcfdefa2d"
+version = "0.8.2"
+source = "registry+https://github.com/rust-lang/crates.io-index"
+checksum = "8871a1e47739c6673a4b00da5ae5bed14d6812deafa7dc206c793b18faf6ddfe"
 dependencies = [
  "datumesh-core",
  "datumesh-store",
@@ -715,8 +716,9 @@ dependencies = [
 
 [[package]]
 name = "datumesh-http"
-version = "0.7.1"
-source = "git+https://github.com/datumesh-com/datumesh-http?rev=aa708b2df02851a8236cb33647f1e1a5287226aa#aa708b2df02851a8236cb33647f1e1a5287226aa"
+version = "0.7.2"
+source = "registry+https://github.com/rust-lang/crates.io-index"
+checksum = "6e04092d9ee166b3ed22c13b1351d6ede06c2cb237d32b761af60a745ee49b18"
 dependencies = [
  "arrow-array",
  "arrow-ipc",
@@ -743,8 +745,9 @@ dependencies = [
 
 [[package]]
 name = "datumesh-local"
-version = "0.7.1"
-source = "git+https://github.com/datumesh-com/datumesh-local?rev=d75f9a37dab2c9dd87123d4a86ac5c1be12b4b3c#d75f9a37dab2c9dd87123d4a86ac5c1be12b4b3c"
+version = "0.7.2"
+source = "registry+https://github.com/rust-lang/crates.io-index"
+checksum = "30a4d364a1591868914add36d68f06499369ae7009ee0018bd4e7a04a8c60179"
 dependencies = [
  "axum",
  "datumesh-core",
@@ -768,7 +771,8 @@ dependencies = [
 [[package]]
 name = "datumesh-pycache"
 version = "0.1.0"
-source = "git+https://github.com/datumesh-com/datumesh-local?rev=d75f9a37dab2c9dd87123d4a86ac5c1be12b4b3c#d75f9a37dab2c9dd87123d4a86ac5c1be12b4b3c"
+source = "registry+https://github.com/rust-lang/crates.io-index"
+checksum = "175dc3146813aa4e33624b4cc7c07902e0983ea04383ad810f8a204ccd85ab13"
 dependencies = [
  "sha2 0.11.1",
  "wasmtime",
@@ -776,8 +780,9 @@ dependencies = [
 
 [[package]]
 name = "datumesh-store"
-version = "0.8.2"
-source = "git+https://github.com/datumesh-com/datumesh-store?rev=9a267263d92d8d1d788fb3cbd7c958258df22358#9a267263d92d8d1d788fb3cbd7c958258df22358"
+version = "0.8.3"
+source = "registry+https://github.com/rust-lang/crates.io-index"
+checksum = "74fb7f59b6bbab488e39fa2c78214bdba519e7362488142bda64c643bb997823"
 dependencies = [
  "datumesh-core",
  "postgres",
