@@ -20,8 +20,8 @@ path = "src/main.rs"
 [dependencies]
 datumesh-local = { version = "0.7.2", features = ["python"] }
 
-# The static Linux programs and Windows: their own allocators are slow for a program that makes many small values.
-[target.'cfg(any(target_env = "musl", windows))'.dependencies]
+# The static Linux programs, Windows and the Mac: their own allocators are slow for a program that makes many small values.
+[target.'cfg(any(target_env = "musl", windows, target_os = "macos"))'.dependencies]
 mimalloc = { version = "0.1.52", default-features = false }
 
 [profile.release]
