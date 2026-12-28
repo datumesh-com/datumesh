@@ -24,12 +24,19 @@ def run(binary, *args):
     with open(out, "wb") as f:
         p = subprocess.Popen([binary, "--home", H, "--offline", *args], stdout=f, stderr=subprocess.STDOUT, stdin=subprocess.DEVNULL)
         if WIN:
+            import psutil, time  # the peak working set is read while the child runs (the handle of an exited one answers 0)
+            peak = 0
+            try:
+                ps = psutil.Process(p.pid)
+                while p.poll() is None:
+                    try: peak = max(peak, ps.memory_info().peak_wset)
+                    except psutil.Error: break
+                    time.sleep(0.01)
+            except psutil.Error: pass
             p.wait()
             c, e, kt, ut = (wintypes.FILETIME() for _ in range(4))
             assert k32.GetProcessTimes(int(p._handle), ctypes.byref(c), ctypes.byref(e), ctypes.byref(kt), ctypes.byref(ut))
-            m = PMC(); m.cb = ctypes.sizeof(m)
-            ok = psapi.GetProcessMemoryInfo(int(p._handle), ctypes.byref(m), m.cb)
-            res = (p.returncode, ft(ut), ft(kt), (m.PeakWorkingSetSize / 1048576) if ok else -1)
+            res = (p.returncode, ft(ut), ft(kt), peak / 1048576)
         else:
             _, status, ru = os.wait4(p.pid, 0)
             p.returncode = 0  # the status is read from wait4
@@ -71,6 +78,10 @@ def experiment(name, a, b):
     sa, sb = max(tot["A"]) - min(tot["A"]), max(tot["B"]) - min(tot["B"])
     print(f"RESULT {name}: A mean {ma:.2f} (from {min(tot['A']):.2f} to {max(tot['A']):.2f}, sd {st.stdev(tot['A']):.2f}, peak {mem['A']:.0f} MB)")
     print(f"RESULT {name}: B mean {mb:.2f} (from {min(tot['B']):.2f} to {max(tot['B']):.2f}, sd {st.stdev(tot['B']):.2f}, peak {mem['B']:.0f} MB)")
+    # the paired difference of each round (mean of its two B runs minus mean of its two A runs): the slow drift of a shared machine
+    # moves A and B of one round together, so it cancels here
+    pd = [(tot["B"][2*i] + tot["B"][2*i+1]) / 2 - (tot["A"][2*i] + tot["A"][2*i+1]) / 2 for i in range(ROUNDS)]
+    print(f"RESULT {name}: paired difference B - A per round: mean {st.mean(pd):+.2f}, from {min(pd):+.2f} to {max(pd):+.2f}, sd {st.stdev(pd):.2f}  ({', '.join(f'{x:+.2f}' for x in pd)})")
     sp = max(sa, sb); diff = mb - ma
     touch = not (max(tot['B']) < min(tot['A']) or max(tot['A']) < min(tot['B']))
     print(f"RESULT {name}: B - A = {diff:+.2f} s ({100*diff/ma:+.1f} %), spread (widest range) {sp:.2f} s, ranges {'touch' if touch else 'do not touch'}, "

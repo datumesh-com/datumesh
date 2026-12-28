@@ -21,15 +21,10 @@ jobs:
           cargo build --release --locked && cp target/release/datumesh${{ matrix.exe }} out/without${{ matrix.exe }}
           cargo build --release --locked --features mimalloc && cp target/release/datumesh${{ matrix.exe }} out/with${{ matrix.exe }}
           ls -l out
+      - run: python -m pip install psutil
+        if: runner.os == 'Windows'
       - name: measure
         shell: bash
-        run: python tools/probe/measure.py ${{ matrix.rows }} 6 out/without${{ matrix.exe }} out/with${{ matrix.exe }} 2>&1 | tee measure.log
+        run: set -o pipefail; python tools/probe/measure.py ${{ matrix.rows }} 10 out/without${{ matrix.exe }} out/with${{ matrix.exe }} 2>&1 | tee measure.log
       - uses: actions/upload-artifact@v7
         with: { name: "measure-${{ matrix.os }}", path: measure.log, retention-days: 14 }
-  intel-build:
-    name: build only (x86_64-apple-darwin, cross)
-    runs-on: macos-latest
-    steps:
-      - uses: actions/checkout@v7
-      - run: rustup toolchain install 1.99 --profile minimal --target x86_64-apple-darwin && rustup default 1.99
-      - run: cargo build --release --locked --features mimalloc --target x86_64-apple-darwin && file target/x86_64-apple-darwin/release/datumesh
