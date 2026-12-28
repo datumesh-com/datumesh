@@ -1,5 +1,10 @@
 # Changelog
 
+## Unreleased
+
+- The static Linux programs (musl, x86_64 and aarch64) use the allocator mimalloc (MIT). The same questions take about 40% less
+  processor time than with musl's own: 41 seconds against 70, and 51 for an ordinary build of the same commit.
+
 ## 0.7.2 (2026-12-26)
 
 Built on datumesh-local 0.7.2 (http 0.7.2, store 0.8.3, engine 0.8.2). **Back up the home (your `--home`, or the data directory) before the first use:** 0.7.1 and earlier
