@@ -5,8 +5,8 @@
 
 use datumesh_local::cli::{main_with, CommandInfo};
 
-/// The static Linux programs only: musl's own allocator costs them about a third more processor time.
-#[cfg(target_env = "musl")]
+/// The static Linux programs and Windows only: there the system's own allocator costs a third more processor time and above.
+#[cfg(any(target_env = "musl", windows))]
 #[global_allocator]
 static ALLOCATOR: mimalloc::MiMalloc = mimalloc::MiMalloc;
 

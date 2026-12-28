@@ -4,6 +4,7 @@
 
 - The static Linux programs (musl, x86_64 and aarch64) use the allocator mimalloc (MIT). The same questions take about 40% less
   processor time than with musl's own: 41 seconds against 70, and 51 for an ordinary build of the same commit.
+- **So does the Windows program:** about 31% less processor time for the same questions (4.4 seconds against 6.3), with the same memory.
 
 ## 0.7.2 (2026-12-26)
 
