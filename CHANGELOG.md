@@ -2,7 +2,7 @@
 
 ## 0.7.3 (2026-12-28)
 
-Built on datumesh-local 0.7.3 (http 0.7.2, store 0.8.3, engine 0.8.3). A home needs nothing but the new version. Its CHANGELOG has the full list.
+Built on datumesh-local 0.7.3 (http 0.7.2, store 0.8.3, engine 0.8.2). A home needs nothing but the new version. Its CHANGELOG has the full list.
 
 - **Fixed: `publish --to-folder` could leave an old total in a folder** (0.7.0 to 0.7.2): when a list with exactly one row got another, and when a
   row below a total over totals changed. A folder that is wrong comes right at its next publish.
@@ -10,9 +10,8 @@ Built on datumesh-local 0.7.3 (http 0.7.2, store 0.8.3, engine 0.8.3). A home ne
   `export` and `import`, export it again** and import that where the first one went.
 - **Fixed: `import` refused withdrawals**, so a value that had been withdrawn stayed in the other home.
 - **Fixed: `import-file` refused every new function** (`binding start ... is earlier than the mesh clock`).
-- **Fixed: a `serve` or `mcp` that goes on running could keep a figure by an earlier definition**, when a formula was defined anew at least twice
-  while it ran and the first change left the figure equal.
-- **Not in this release:** `export` does not carry classes. In the home that imports, a method of a class answers `E_NAME_UNBOUND`.
+- **Not in this release:** `export` does not carry classes. In the home that imports, a method of a class answers `E_NAME_UNBOUND`. And the very
+  first `publish --to-folder` of a file with a formula is refused when the program makes the key in the same step; the second try works.
 
 ## 0.7.2 (2026-12-26)
 
