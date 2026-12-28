@@ -1,6 +1,6 @@
 [package]
 name = "datumesh"
-version = "0.7.2"
+version = "0.7.3"
 description = "Datumesh command line and MCP server: signed financial data cells, formula calculations with lineage, and receipts you can verify offline."
 edition = "2021"
 rust-version = "1.97"
@@ -18,9 +18,14 @@ name = "datumesh"
 path = "src/main.rs"
 
 [dependencies]
-datumesh-local = { version = "0.7.2", features = ["python"] }
+datumesh-local = { version = "0.7.3", features = ["python"] }
 
 [profile.release]
 codegen-units = 1
 lto = "thin"
 strip = "symbols"
+
+# CI ON THIS BRANCH ONLY, never in a release: 0.7.3 of the libraries, until they are on crates.io.
+[patch.crates-io]
+datumesh-engine = { git = "https://github.com/datumesh-com/datumesh-engine", rev = "7cabaf245412eec852444f6b04b9e659889fd026" }
+datumesh-local = { git = "https://github.com/datumesh-com/datumesh-local", rev = "91a61536b5e2ef58e5d58581ae23bd0d7630e907" }
