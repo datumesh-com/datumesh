@@ -684,7 +684,7 @@ dependencies = [
 [[package]]
 name = "datumesh-core"
 version = "0.4.1"
-source = "git+https://github.com/datumesh-com/datumesh-core?rev=8d5380eedb28d93c2504a163010464d63bbd0b39#8d5380eedb28d93c2504a163010464d63bbd0b39"
+source = "git+https://github.com/datumesh-com/datumesh-core?rev=2bec08ece88db4ad07d299f73799e2b62cb0f8b0#2bec08ece88db4ad07d299f73799e2b62cb0f8b0"
 dependencies = [
  "curve25519-dalek",
  "sha2 0.11.1",
@@ -694,7 +694,7 @@ dependencies = [
 [[package]]
 name = "datumesh-engine"
 version = "0.8.2"
-source = "git+https://github.com/datumesh-com/datumesh-engine?rev=2d076310dd0db666e97e9a652634fc1136b03cf3#2d076310dd0db666e97e9a652634fc1136b03cf3"
+source = "git+https://github.com/datumesh-com/datumesh-engine?rev=0939201ff665948022549c9050e2ccf95c1f9807#0939201ff665948022549c9050e2ccf95c1f9807"
 dependencies = [
  "datumesh-core",
  "datumesh-store",
@@ -715,7 +715,7 @@ dependencies = [
 [[package]]
 name = "datumesh-http"
 version = "0.7.2"
-source = "git+https://github.com/datumesh-com/datumesh-http?rev=0527c5b69c7520fa4044b39984dffd8e6b1e9395#0527c5b69c7520fa4044b39984dffd8e6b1e9395"
+source = "git+https://github.com/datumesh-com/datumesh-http?rev=d1cb884b7b54254506fa1a49d466f98dbeecfa3b#d1cb884b7b54254506fa1a49d466f98dbeecfa3b"
 dependencies = [
  "arrow-array",
  "arrow-ipc",
@@ -743,7 +743,7 @@ dependencies = [
 [[package]]
 name = "datumesh-local"
 version = "0.7.2"
-source = "git+https://github.com/datumesh-com/datumesh-local?rev=902b201328bbfafd60cf39bccacf19e586818c20#902b201328bbfafd60cf39bccacf19e586818c20"
+source = "git+https://github.com/datumesh-com/datumesh-local?rev=6a11fac4d18d6cd6933d2b303b6afe27ca0697d0#6a11fac4d18d6cd6933d2b303b6afe27ca0697d0"
 dependencies = [
  "axum",
  "datumesh-core",
@@ -767,7 +767,7 @@ dependencies = [
 [[package]]
 name = "datumesh-pycache"
 version = "0.1.0"
-source = "git+https://github.com/datumesh-com/datumesh-local?rev=902b201328bbfafd60cf39bccacf19e586818c20#902b201328bbfafd60cf39bccacf19e586818c20"
+source = "git+https://github.com/datumesh-com/datumesh-local?rev=6a11fac4d18d6cd6933d2b303b6afe27ca0697d0#6a11fac4d18d6cd6933d2b303b6afe27ca0697d0"
 dependencies = [
  "sha2 0.11.1",
  "wasmtime",
