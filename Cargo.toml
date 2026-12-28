@@ -29,11 +29,11 @@ codegen-units = 1
 lto = "thin"
 strip = "symbols"
 
-# THIS BRANCH ONLY, never in a release: the joined branches of the libraries, until they are on crates.io.
+# THIS BRANCH ONLY, never in a release: the branches of the libraries, until they are on crates.io.
 [patch.crates-io]
-datumesh-core = { git = "https://github.com/datumesh-com/datumesh-core", rev = "c567bd74861c96a9a2fd011efb873ce945b69384" }
-datumesh-store = { git = "https://github.com/datumesh-com/datumesh-store", rev = "3c1560a42fd35c5fb1b6d32a5ad66cc43e82b8d5" }
-datumesh-engine = { git = "https://github.com/datumesh-com/datumesh-engine", rev = "00990d2bfb7dcf95e43119a3ac83585c76892352" }
-datumesh-formula = { git = "https://github.com/datumesh-com/datumesh-formula", rev = "15325ca5819f19f8aaf667f81eb4ec98f299a1a1" }
-datumesh-http = { git = "https://github.com/datumesh-com/datumesh-http", rev = "f2a33665fa5731c7335f76bc133de6ba478c00a2" }
-datumesh-local = { git = "https://github.com/datumesh-com/datumesh-local", rev = "8cb7e73881781ce6ecc896c412b29e8d9de52515" }
+datumesh-core = { git = "https://github.com/datumesh-com/datumesh-core", rev = "eb69bc2a8210b22631fb85229c9b2c733c11479b" }
+datumesh-store = { git = "https://github.com/datumesh-com/datumesh-store", rev = "09e86022dd40ee7aa718f8031747deb664852d11" }
+datumesh-engine = { git = "https://github.com/datumesh-com/datumesh-engine", rev = "bb550a0218b6de4fb966a51491904283a55abf63" }
+datumesh-formula = { git = "https://github.com/datumesh-com/datumesh-formula", rev = "20bebad8c9064d5f09bf41a9545a650d087b025e" }
+datumesh-http = { git = "https://github.com/datumesh-com/datumesh-http", rev = "b04f473015f6064de55a471e7a24b7c07e24fd18" }
+datumesh-local = { git = "https://github.com/datumesh-com/datumesh-local", rev = "63ba83a2614fa093f7c736b47bce5dd91b09f669" }
