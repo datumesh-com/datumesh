@@ -24,6 +24,13 @@ datumesh-local = { version = "0.7.2", features = ["python"] }
 [target.'cfg(target_env = "musl")'.dependencies]
 mimalloc = { version = "0.1.52", default-features = false }
 
+# THIS BRANCH ONLY (row 22): the same allocator on the other targets, switched by a feature, to measure it.
+[target.'cfg(not(target_env = "musl"))'.dependencies]
+mimalloc = { version = "0.1.52", default-features = false, optional = true }
+
+[features]
+mimalloc = ["dep:mimalloc"]
+
 [profile.release]
 codegen-units = 1
 lto = "thin"
