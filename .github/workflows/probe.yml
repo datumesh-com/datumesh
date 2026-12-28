@@ -1,0 +1,26 @@
+# THIS BRANCH ONLY: one commit built three ways, to measure where the static program's time goes.
+name: probe
+on: { push: { branches: [allocator] } }
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    strategy:
+      matrix:
+        way: [gnu, musl-own, musl-mimalloc]
+    steps:
+      - uses: actions/checkout@v7
+      - run: rustup toolchain install 1.99 --profile minimal --target x86_64-unknown-linux-musl && rustup default 1.99
+      - run: sudo apt-get update -qq && sudo apt-get install -y -qq musl-tools
+      - if: matrix.way == 'musl-own'
+        run: |
+          python3 - <<'P'
+          s = open('src/main.rs').read()
+          t = s.replace('#[global_allocator]\n', '#[allow(dead_code)]\n')
+          assert s != t
+          open('src/main.rs', 'w').write(t)
+          P
+      - run: |
+          t=x86_64-unknown-linux-musl; [ ${{ matrix.way }} = gnu ] && t=x86_64-unknown-linux-gnu
+          cargo build --release --locked --target $t && mkdir out && cp target/$t/release/datumesh out/datumesh-${{ matrix.way }}
+      - uses: actions/upload-artifact@v7
+        with: { name: "${{ matrix.way }}", path: out, retention-days: 14 }
