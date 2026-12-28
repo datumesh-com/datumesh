@@ -36,4 +36,4 @@ datumesh-store = { git = "https://github.com/datumesh-com/datumesh-store", rev =
 datumesh-engine = { git = "https://github.com/datumesh-com/datumesh-engine", rev = "00990d2bfb7dcf95e43119a3ac83585c76892352" }
 datumesh-formula = { git = "https://github.com/datumesh-com/datumesh-formula", rev = "15325ca5819f19f8aaf667f81eb4ec98f299a1a1" }
 datumesh-http = { git = "https://github.com/datumesh-com/datumesh-http", rev = "f2a33665fa5731c7335f76bc133de6ba478c00a2" }
-datumesh-local = { git = "https://github.com/datumesh-com/datumesh-local", rev = "e5430ff1bf750ab14fd7c84088233bf8899ae529" }
+datumesh-local = { git = "https://github.com/datumesh-com/datumesh-local", rev = "8cb7e73881781ce6ecc896c412b29e8d9de52515" }
