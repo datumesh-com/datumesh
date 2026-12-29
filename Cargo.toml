@@ -24,7 +24,3 @@ datumesh-local = { version = "0.7.3", features = ["python"] }
 codegen-units = 1
 lto = "thin"
 strip = "symbols"
-
-# CI ON THIS BRANCH ONLY, never in a release: datumesh-local 0.7.3, until it is on crates.io.
-[patch.crates-io]
-datumesh-local = { git = "https://github.com/datumesh-com/datumesh-local", rev = "83b35ead1ee8edd17653e293b6ad419829b8208e" }

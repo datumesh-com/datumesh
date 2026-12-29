@@ -1,6 +1,6 @@
 # Changelog
 
-## 0.7.3 (2026-12-28)
+## 0.7.3 (2026-12-29)
 
 Built on datumesh-local 0.7.3 (http 0.7.2, store 0.8.3, engine 0.8.2). A home needs nothing but the new version. Its CHANGELOG has the full list.
 
