@@ -32,8 +32,8 @@ strip = "symbols"
 # THIS BRANCH ONLY, never in a release: the joined branches of the libraries, until they are on crates.io.
 [patch.crates-io]
 datumesh-core = { git = "https://github.com/datumesh-com/datumesh-core", rev = "2bec08ece88db4ad07d299f73799e2b62cb0f8b0" }
-datumesh-store = { git = "https://github.com/datumesh-com/datumesh-store", rev = "d5a8dd508134c4bddf63c409edb43662e4120e24" }
-datumesh-engine = { git = "https://github.com/datumesh-com/datumesh-engine", rev = "0939201ff665948022549c9050e2ccf95c1f9807" }
+datumesh-store = { git = "https://github.com/datumesh-com/datumesh-store", rev = "cc452a04088c0c23bcb026a4b58593f027bb3192" }
+datumesh-engine = { git = "https://github.com/datumesh-com/datumesh-engine", rev = "bbc7ccfb65573279f6bfae8e3ada46bf6dc99150" }
 datumesh-formula = { git = "https://github.com/datumesh-com/datumesh-formula", rev = "fa1b5820f2c648f6a2a9c9a04ab890e8fc31e75f" }
-datumesh-http = { git = "https://github.com/datumesh-com/datumesh-http", rev = "d1cb884b7b54254506fa1a49d466f98dbeecfa3b" }
-datumesh-local = { git = "https://github.com/datumesh-com/datumesh-local", rev = "6a11fac4d18d6cd6933d2b303b6afe27ca0697d0" }
+datumesh-http = { git = "https://github.com/datumesh-com/datumesh-http", rev = "a329ed34bf5153ef1e3b9fed40ee4ef74e6a401d" }
+datumesh-local = { git = "https://github.com/datumesh-com/datumesh-local", rev = "bfc0da16ef4ab4d80b24a1b8e94fd502ee41ba96" }
