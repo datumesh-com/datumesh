@@ -715,7 +715,7 @@ dependencies = [
 [[package]]
 name = "datumesh-http"
 version = "0.7.2"
-source = "git+https://github.com/datumesh-com/datumesh-http?rev=50b8dfc7ad6b04d7cd1c9446552b458ac729137a#50b8dfc7ad6b04d7cd1c9446552b458ac729137a"
+source = "git+https://github.com/datumesh-com/datumesh-http?rev=fb20799e4d0cd00420fb1dd81451114fd8cff0a2#fb20799e4d0cd00420fb1dd81451114fd8cff0a2"
 dependencies = [
  "arrow-array",
  "arrow-ipc",
@@ -743,7 +743,7 @@ dependencies = [
 [[package]]
 name = "datumesh-local"
 version = "0.7.2"
-source = "git+https://github.com/datumesh-com/datumesh-local?rev=c35f5c296f00906ccb45e46c14dce794369fa0ad#c35f5c296f00906ccb45e46c14dce794369fa0ad"
+source = "git+https://github.com/datumesh-com/datumesh-local?rev=9f65ecc785d3bf9688bf00e525e06dec6d1c0b21#9f65ecc785d3bf9688bf00e525e06dec6d1c0b21"
 dependencies = [
  "axum",
  "datumesh-core",
@@ -767,7 +767,7 @@ dependencies = [
 [[package]]
 name = "datumesh-pycache"
 version = "0.1.0"
-source = "git+https://github.com/datumesh-com/datumesh-local?rev=c35f5c296f00906ccb45e46c14dce794369fa0ad#c35f5c296f00906ccb45e46c14dce794369fa0ad"
+source = "git+https://github.com/datumesh-com/datumesh-local?rev=9f65ecc785d3bf9688bf00e525e06dec6d1c0b21#9f65ecc785d3bf9688bf00e525e06dec6d1c0b21"
 dependencies = [
  "sha2 0.11.1",
  "wasmtime",
