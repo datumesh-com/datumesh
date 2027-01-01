@@ -32,7 +32,7 @@ strip = "symbols"
 # THIS BRANCH ONLY, never in a release: the joined branches of the libraries, until they are on crates.io.
 [patch.crates-io]
 datumesh-core = { git = "https://github.com/datumesh-com/datumesh-core", rev = "2bec08ece88db4ad07d299f73799e2b62cb0f8b0" }
-datumesh-store = { git = "https://github.com/datumesh-com/datumesh-store", rev = "41fe306596a1352cb42aa6e16858651775cb6a2a" }
+datumesh-store = { git = "https://github.com/datumesh-com/datumesh-store", rev = "d615febd3dc79a8bd5d7d04865469cd37ade8742" }
 datumesh-engine = { git = "https://github.com/datumesh-com/datumesh-engine", rev = "6f85b044396e1512a663c4b31fc3e07f56f2f57c" }
 datumesh-formula = { git = "https://github.com/datumesh-com/datumesh-formula", rev = "fa1b5820f2c648f6a2a9c9a04ab890e8fc31e75f" }
 datumesh-http = { git = "https://github.com/datumesh-com/datumesh-http", rev = "fb20799e4d0cd00420fb1dd81451114fd8cff0a2" }
